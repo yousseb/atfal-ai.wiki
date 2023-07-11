@@ -1,22 +1,22 @@
 ## Edit firewall rules
-```
+```bash
 sudo vim /etc/iptables/rules.v4
 ```
 
 Add after port 22
-```
+```bash
 -A INPUT -p tcp -m state --state NEW -m tcp --dport 80 -j ACCEPT
 -A INPUT -p tcp -m state --state NEW -m tcp --dport 443 -j ACCEPT
 ```
 
 Reload iptables
-```
+```bash
 sudo iptables-restore < /etc/iptables/rules.v4
 sudo iptables -S
 ```
 
 ## Setup everything else
-```
+```bash
 sudo docker build -f docker/Dockerfile-aarch64 . -tatfal-ai
 
 # For troubleshooting:
@@ -216,4 +216,9 @@ server {
 EOF
 
 sudo service nginx restart
+
+# Test it
+curl https://ai.atfalmafkoda.net/docs -I
+
+
 ```
